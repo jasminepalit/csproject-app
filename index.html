@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--  This site was made with the help of https://www.w3schools.com/html/html_images.asp -->
+<html lang= "en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Stock Predictor</title>
+		<link rel= "stylesheet" href= "styles.css">
+		<link rel="icon" type="image/x-icon" href="images/favicon.jpg">
+	</head>
+	<body>
+    <div class = "contain">
+        <h1>StockStalker</h1>
+    
+        <p>Welcome to StockStalker, where we stalk the stocks for you! If you are the first person today to look for your symbol, please be patient!</p>
+
+    <select name="stocks" id="stocks" class = "drop">
+        <option value="AAPL">AAPL</option>
+        <option value="ABBV">ABBV</option>
+        <option value="ABT">ABT</option>
+        <option value="ADBE">ADBE</option>
+        <option value="AMD">AMD</option>
+        <option value="AMGN">AMGN</option>
+        <option value="AMZN">AMZN</option>
+        <option value="AVGO">AVGO</option>
+        <option value="BAC">BAC</option>
+        <option value="BRK.B">BRK.B</option>
+        <option value="CRM">CRM</option>
+        <option value="CSCO">CSCO</option>
+        <option value="CVX">CVX</option>
+        <option value="DIS">DIS</option>
+        <option value="GOOGL">GOOGL</option>
+        <option value="GOOG">GOOG</option>
+        <option value="HD">HD</option>
+        <option value="IBM">IBM</option>
+        <option value="INTC">INTC</option>
+        <option value="JNJ">JNJ</option>
+        <option value="JPM">JPM</option>
+        <option value="KO">KO</option>
+        <option value="LLY">LLY</option>
+        <option value="MA">MA</option>
+        <option value="MCD">MCD</option>
+        <option value="META">META</option>
+        <option value="MSFT">MSFT</option>
+        <option value="NFLX">NFLX</option>
+        <option value="NVDA">NVDA</option>
+        <option value="NKE">NKE</option>
+    </select>
+    <button class="center" onclick="callAPI()">Get Value</button>
+
+
+    <p class = "center"><strong id="selectedValueDisplay">None</strong></p>
+    </div>
+    <script>
+        
+        const contentDiv = document.getElementById('content');
+
+
+        function getDropdownValue() {
+            // Get the select element by its ID
+            const selectElement = document.getElementById('stocks');
+            
+            // Get the value of the selected option
+            const selectedValue = selectElement.value;
+            
+            // Display the value in the strong tag
+            //document.getElementById('selectedValueDisplay').textContent = selectedValue;
+            
+            // You can also log it to the console
+            // console.log("Selected value is: " + selectedValue);
+            
+            // The function returns the value, though it is not strictly necessary for this example
+            return selectedValue; 
+        }
+
+        async function callAPI() {
+            
+            console.log("calling");
+            
+            const symbol = getDropdownValue(); // Get the selected stock symbol
+            document.getElementById("selectedValueDisplay").innerText = "Loading "+symbol+ " Prediction...";
+          
+            const response = await fetch("http://127.0.0.1:5000/StockPredictor/main", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ symbol: symbol })
+            });
+            
+            const data = await response.json();
+            document.getElementById("selectedValueDisplay").innerText = "Result: " + data.result;
+            
+        }
+
+
+    </script>
+     </body>
+</html>

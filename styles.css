@@ -1,0 +1,55 @@
+@charset "UTF-8";
+
+body{
+    background-color: #FAF4ED;
+    font-family: "Gill Sans", sans-serif;
+    color: #1f3324;
+    background-image: url("download.gif"); /* 1. Link to your GIF file */
+    background-position: center;                /* 2. Center the image */
+    background-repeat: no-repeat;               /* 3. Prevent the image from repeating */
+    background-size: cover;  
+    height: 100vh;
+    }
+
+h1 {
+    text-align: center;
+    font-size: 3em;
+    color: #1f3324;
+    margin-top: 50px;
+    font-family: "Gill Sans", sans-serif;
+}
+
+.drop {
+    text-align: center;
+    font-size: 3em;
+    margin: 0 auto;
+    display: block;
+    color: #1f3324;
+    background-color: #768c74
+
+}
+
+p {
+    text-align: center;
+    font-size: 1.5em;
+    color: #1f3324;
+    margin-top: 20px;
+    font-family: "Gill Sans", sans-serif;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    color: #1f3324;
+}
+
+.contain{
+    background-color: #FAF4ED;
+    width: 50%;
+    padding: 2%;
+    margin: 2% auto;
+    border: 10px dashed #1f3324;
+    border-radius: 25px;
+}
